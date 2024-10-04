@@ -3,7 +3,8 @@
 Este ficheiro é responsável por ativar o sistema de rotas. Este código tem como objetivo configurar o PHP para reportar e exibir todos os erros, iniciar uma sessão e incluir um arquivo de rotas. Caso algum erro ocorra na inclusão desse arquivo, o erro será capturado e sua mensagem será exibida ao utilizador.
 
 
-```<?php
+```php
+<?php
 error_reporting(E_ALL);
 ini_set('display_errors', true);
 require __DIR__ . '/autoload.php';
@@ -13,7 +14,8 @@ try {
 } catch(\Exception $e){
 	echo $e->getMessage();
 }
-?>```
+?>
+```
 
 1. `error_reporting(E_ALL);`
 Este comando ativa a exibição de todos os tipos de erros e avisos no PHP, garantindo que qualquer problema no código seja detetado. O valor E_ALL é uma constante que instrui o PHP a reportar todos os erros.
