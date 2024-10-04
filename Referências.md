@@ -1,2 +1,3 @@
 1. Barbosa, A (2019). PHP::Construir um sistema de Rotas para MVC – Primeira parte – Alexandre Barbosa – Acesse http://paginadoale.com.br; https://alexandrebbarbosa.wordpress.com/2019/04/17/phpconstruir-um-sistema-de-rotas-para-mvc-primeira-parte/
+2. Barbosa, A (2019). PHP::Construir um sistema de Rotas para MVC – Primeira parte – Alexandre Barbosa – Acesse http://paginadoale.com.br; https://alexandrebbarbosa.wordpress.com/2019/04/17/phpconstruir-um-sistema-de-rotas-para-mvc-primeira-parte/
  
