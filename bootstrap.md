@@ -3,8 +3,8 @@
 Este ficheiro é responsável por ativar o sistema de rotas.
 
 
-```<?php `
-`error_reporting(E_ALL);`
+```<?php 
+error_reporting(E_ALL);`
 `ini_set('display_errors', true);`
 `require __DIR__ . '/autoload.php';`
 `@session_start();`
