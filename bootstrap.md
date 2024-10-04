@@ -2,17 +2,17 @@
 
 Este ficheiro é responsável por ativar o sistema de rotas.
 
-<?php
-error_reporting(E_ALL);
-ini_set('display_errors', true);
-require __DIR__ . '/autoload.php';
-@session_start();
-try {
-	include __DIR__ . '/routes/routes.php';
-} catch(\Exception $e){
-	echo $e->getMessage();
-}
-?>
+`<?php`
+`error_reporting(E_ALL);`
+`ini_set('display_errors', true);`
+`require __DIR__ . '/autoload.php';`
+`@session_start();`
+`try {`
+	`include __DIR__ . '/routes/routes.php';`
+`} catch(\Exception $e){`
+	`echo $e->getMessage();`
+`}`
+`?>`
 
 Neste arquivo, estamos capturando erros para tratá-los, mas também habilitamos explicitamente o log e apresentação de erros do php. Em alguns casos, você não precisa desta informação porque em seu ambiente de desenvolvimento já deve estar configurado. Mas em muitos sistemas não estará, por isso acredito ser importante deixar essas declarações error_reporting() e ini_set() explícitas neste arquivo.
 
