@@ -42,14 +42,10 @@ RewriteRule ^(.+)$ index.php?uri=$1 [QSA,L] será responsavel pela reestruturaç
 * .* – Significa “qualquer coisa”
 * $ – Indica que é o fim da linha ou da recolha, então numa url http://www.omeudominio.com/public/contatos/1/editar desde ^ até $ teríamos /public/contatos/1/editar
 
-A linha	RewriteRule ^([A-Za-z0-9_\\\/\-]+)$ index.php?uri=$1 [QSA,L] é uma melhora da anteriror e permite limitar os caracteres que podem ser usados.
+A linha	RewriteRule ^([A-Za-z0-9_\\\/\-]+)$ index.php?uri=$1 [QSA,L] é uma melhora da anteriror e permite limitar os caracteres que podem ser usados. Usamos lista representado pelos caracteres []. Somente os caracteres que estão nesta lista serão válidos. Note que a barra e a contra barra, bem como o sinal de subtração foram escritos com uma barra “\”. Aquele “+”, significa um ou mais caracteres daquela lista. 
 
-Agora estamos usando uma lista representado pelos caracteres []. Somente os caracteres que estão nesta lista serão válidos. Note que a barra e a contra barra, bem como o sinal de subtração foram escapados com uma barra “\”. Aquele “+”, significa um ou mais caracteres daquela lista. Se vocÊ realmente gostou de expressões regulares e não tem pouco ou nenhum conhecimento, ou mesmo quer melhorar, recomendo o livro “Expressões Regulares – Uma abordagem divertida” de Aurélio Marinho Jargas publicado pela Novatec. Este sem dúvida é um excelete livro para todos que querem de fato compreender bem expressões regulares.
+O QSA – Qualquer cadeia de caracteres passado com a URI original, deve ser reescrita para $1 de index.php?=$1
 
-QSA – Qualquer cadeia de caracteres passado com a URI original, deve ser reescrita para $1 de index.php?=$1
+Significa que tudo que casar com aquele padrão, será reescrito para index.php?uri=$i, onde a cadeia de strings será lançada naquela variável uri. Sendo assim para http://www.omeudominio.com/public/contatos/1/editar teremos http://www.omeudominio.com/public/index.php?uri=contatos/1/editar
 
-Significa que tudo que casar com aquele padrão, será reescrito para index.php?uri=$i, onde a cadeia de strings será lançada naquela variável uri. Sendo assim para http://www.meusite.com.br/contatos/1/editar teremos http://www.meusite.com.br/index.php?uri=contatos/1/editar
-
-L – Se a regra casar com a cadeia de caracteres, não processar mais qualquer RewriteRules abaixo desta.
-
-Ufa! Espero ter conseguido ser meio termo entre objetivo mas também esclarecedor o suficiente! O arquivo .htaccess ficará assim:
+o L – Se a regra casar com a cadeia de caracteres, não processar mais qualquer RewriteRules abaixo desta.
