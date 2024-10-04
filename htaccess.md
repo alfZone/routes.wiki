@@ -12,18 +12,44 @@ O servidor receberá uma configuração para entender que deve ignorar qualquer 
 
 Assim vamos organizar os serviços do site em caminhos que nos remetem para páginas físicas armazenadas noutras pastas e remetem para controllers que executam leituras à base de dados.
 
+## .htaccess na pasta public
 
+O ficheiro .htaccess que está alojado na pasta public e que vai ser responsavel por remeter todas as urls para o ficheiro index.php tem a seguinte composição:
 
-Nesse momento vou apresentando linha a linha e explicando logo abaixo. Se você já conhece estas configurações, então pode passar adiante, mas se não conhece, sugiro procurar entender bem a idéia.
-
+```
 		<IfModule mod_rewrite.c>
-	
-Queremos que seja verificado pelo servidor se o mod_rewrite está ativo, e se estive, execute os comandos seguintes. (Lembra do mod_rewrite.so lá em cima? é esse mesmo) E o comando é todo junto assim mesmo, alí não errei na digitção! rs
-
 		RewriteEngine On
-	
-Então ative o mod_rewrite
+		RewriteBase /public
+		RewriteCond %{REQUEST_FILENAME} !-f
+		RewriteCond %{REQUEST_FILENAME} !-d
+		RewriteRule ^([A-Za-z0-9\\\/\-]+)$ index.php?uri=$1 [QSA,L]
+```
 
-		RewriteBase /rotas/public
-	
-Esta linha diz onde é o diretório base, onde fica o script index.php. Talvez em seu ambiente de desenvolvimento, você vai utilizar um endereço no browser assim http://localhost/rotas/public. Note que neste caso você criou um subdiretório para este projeto, e deve indicar o diretório base dele desde o raiz até o public. Então, se for http://localhost/projetos/joao/maria/familia/rotas/public o RewriteBase alí deve ser /projetos/joao/maria/familia/rotas/public, certo?
+A linha <IfModule mod_rewrite.c> garante que é verificada, pelo servidor, se o mod_rewrite está ativo, e se estive, execute os comandos seguintes. 
+
+RewriteEngine On atica o mod_rewrite
+
+O RewriteBase /public indica que a pasta public se encontra na raiz do site e é lá que se encontra o script index.php. Se a pasta public estivar deutro de alguma paste a partir da raiz então o RewriteBase deve apontar /pastaAnterior/public
+
+A linha RewriteCond %{REQUEST_FILENAME} !-f não deixa entrar em outro script, se receber um outro nome tipo tentativa.php, vai ignorar e não vai abri-lo
+
+A linha RewriteCond %{REQUEST_FILENAME} !-d é semelhante à anterior, não deixa entrar em outro diretório, se receber uma url que inclua uma paste depois de public não a vai procura.
+		
+RewriteRule ^(.+)$ index.php?uri=$1 [QSA,L] será responsavel pela reestruturação da URI. Definimos como queremos recolher as informações, para isso usamos uma expressão regular. 
+
+* ^ – Indica o início de tudo o que vais ser recolhido na string, ou seja, tudo **depois **de http://www.omeudominio.com/
+* () – Determinam um grupo, tudo que estiver aqui dentro será testado para ver se casa com a informação
+* .* – Significa “qualquer coisa”
+* $ – Indica que é o fim da linha ou da recolha, então numa url http://www.omeudominio.com/public/contatos/1/editar desde ^ até $ teríamos /public/contatos/1/editar
+
+A linha	RewriteRule ^([A-Za-z0-9_\\\/\-]+)$ index.php?uri=$1 [QSA,L] é uma melhora da anteriror e permite limitar os caracteres que podem ser usados.
+
+Agora estamos usando uma lista representado pelos caracteres []. Somente os caracteres que estão nesta lista serão válidos. Note que a barra e a contra barra, bem como o sinal de subtração foram escapados com uma barra “\”. Aquele “+”, significa um ou mais caracteres daquela lista. Se vocÊ realmente gostou de expressões regulares e não tem pouco ou nenhum conhecimento, ou mesmo quer melhorar, recomendo o livro “Expressões Regulares – Uma abordagem divertida” de Aurélio Marinho Jargas publicado pela Novatec. Este sem dúvida é um excelete livro para todos que querem de fato compreender bem expressões regulares.
+
+QSA – Qualquer cadeia de caracteres passado com a URI original, deve ser reescrita para $1 de index.php?=$1
+
+Significa que tudo que casar com aquele padrão, será reescrito para index.php?uri=$i, onde a cadeia de strings será lançada naquela variável uri. Sendo assim para http://www.meusite.com.br/contatos/1/editar teremos http://www.meusite.com.br/index.php?uri=contatos/1/editar
+
+L – Se a regra casar com a cadeia de caracteres, não processar mais qualquer RewriteRules abaixo desta.
+
+Ufa! Espero ter conseguido ser meio termo entre objetivo mas também esclarecedor o suficiente! O arquivo .htaccess ficará assim:
