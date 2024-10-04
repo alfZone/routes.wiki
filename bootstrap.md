@@ -1,7 +1,7 @@
 # bootstrap.php
 
 Este ficheiro é responsável por ativar o sistema de rotas.
-
+<pre>
 `<?php`
 `error_reporting(E_ALL);`
 `ini_set('display_errors', true);`
@@ -13,7 +13,7 @@ Este ficheiro é responsável por ativar o sistema de rotas.
 	`echo $e->getMessage();`
 `}`
 `?>`
-
+</pre>
 Neste arquivo, estamos capturando erros para tratá-los, mas também habilitamos explicitamente o log e apresentação de erros do php. Em alguns casos, você não precisa desta informação porque em seu ambiente de desenvolvimento já deve estar configurado. Mas em muitos sistemas não estará, por isso acredito ser importante deixar essas declarações error_reporting() e ini_set() explícitas neste arquivo.
 
 Além disso, também estamos iniciando a sessão. Pode ser que nestes artigos não seja feito uso deste recurso, mas apenas para que você possa entender onde deve ficar esta instrução. Também, quando crio frameworks, costumo definir aqui as configurações de banco de dados para as classes de ORM.
