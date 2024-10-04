@@ -2,15 +2,22 @@
 
 Este ficheiro é responsável por ativar o sistema de rotas. Este código tem como objetivo configurar o PHP para reportar e exibir todos os erros, iniciar uma sessão e incluir um arquivo de rotas. Caso algum erro ocorra na inclusão desse arquivo, o erro será capturado e sua mensagem será exibida ao utilizador.
 
-` error_reporting(E_ALL); `
+`error_reporting(E_ALL); `
 
 `ini_set('display_errors', true);`
+
 `require __DIR__ . '/autoload.php';`
+
 `@session_start();`
+
 `try {`
+
     `include __DIR__ . '/routes/routes.php';`
+
 `} catch(\Exception $e){`
+
     `echo $e->getMessage();`
+
 `} `
 
 1. `error_reporting(E_ALL);`
