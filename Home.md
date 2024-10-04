@@ -26,5 +26,25 @@ Exmplos de controllers:
 * Controller – Um controller para prover algumas actions
 
 
+## Pasta public
+
+Esta pasta vai ser o caminho virtual para as nossas URL. A URL vão ser iniciadas por `/public/restoDaRota `.
+
+Dentro dessa página só vão existir 2 ficheiro:
+
+* index.php – A entrada das solicitações
+* .htaccess – Arquivo no diretório public onde criaremo algumas regras
 
 
+## Pasta routes
+
+Nesta pasta vamos ter um ou vários ficheiros com as rotas disponíveis no site
+
+* route.php – O arquivo onde declaramos as routas
+
+
+## Na raiz do site
+
+Temos 3 ficheiros:
+
+* .htaccess – Arquivo no diretório raiz onde criaremos algumas regras
