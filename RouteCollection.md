@@ -61,7 +61,8 @@ Se uma correspondência for encontrada, retorna o callback associado e a URI cor
 * convert(): Converte um padrão de rota, substituindo parâmetros dinâmicos com os valores fornecidos, gerando uma URI.
 
 ## Fluxo geral
-1.Adicionando rotas: Quando uma rota é adicionada, o padrão é convertido em uma expressão regular e armazenado com o callback associado no array correspondente.
-2.Buscando rotas: Quando uma requisição é feita, o método where() é chamado para buscar a rota correspondente. O método verifica se a URI fornecida corresponde a algum padrão de rota e, se houver correspondência, retorna o callback para ser executado.
-3.Execução de callbacks: Depois de encontrar uma rota correspondente, o callback associado é executado.
+
+* Adicionando rotas: Quando uma rota é adicionada, o padrão é convertido em uma expressão regular e armazenado com o callback associado no array correspondente.
+* Buscando rotas: Quando uma requisição é feita, o método where() é chamado para buscar a rota correspondente. O método verifica se a URI fornecida corresponde a algum padrão de rota e, se houver correspondência, retorna o callback para ser executado.
+* Execução de callbacks: Depois de encontrar uma rota correspondente, o callback associado é executado.
 
