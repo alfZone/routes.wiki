@@ -45,6 +45,9 @@ Nesta pasta vamos ter um ou vários ficheiros com as rotas disponíveis no site
 
 ## Na raiz do site
 
-Temos 3 ficheiros:
+Temos 4 ficheiros:
 
 * .htaccess – Arquivo no diretório raiz onde criaremos algumas regras
+* bootstrap.php
+* autoload.php - registo automático das classes
+* config.php
