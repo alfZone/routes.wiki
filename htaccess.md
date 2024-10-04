@@ -1,18 +1,18 @@
-# Criando os ficheiros .htaccess 
+# Criando os ficheiros `.htaccess `
 
-Neste sistema temos dois ficheiros .htaccess, um na raiz outro dentro da pasta public
+Neste sistema temos dois ficheiros `.htaccess`, um na raiz outro dentro da pasta `publi`c
 
 Por defeito todas as páginas que compõem o site constituem caminhos possível. A utilização do ficheiro .htaccess tem como objetivo que apenas o script index.php seja a porta de entrada para o nosso site.
 
 Pretendemos criar URL virtuais para aceder a locais e serviços do site. Todas essa URL partem de:
 
-http://www.omeudominio.com/public
+`http://www.omeudominio.com/public`
 
 O servidor receberá uma configuração para entender que deve ignorar qualquer diretório ou script diferente dessa origem. Só será executado o ficheiro index.php que se encontra dentro do public. Desta forma todo o caminho para além de /public será uma rota virtual que incluir serviços e parâmetros passados.
 
 Assim vamos organizar os serviços do site em caminhos que nos remetem para páginas físicas armazenadas noutras pastas e remetem para controllers que executam leituras à base de dados.
 
-## .htaccess na pasta public
+## `.htaccess` na pasta public
 
 O ficheiro .htaccess que está alojado na pasta public e que vai ser responsavel por remeter todas as urls para o ficheiro index.php tem a seguinte composição:
 
