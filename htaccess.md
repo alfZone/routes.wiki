@@ -49,3 +49,14 @@ O QSA – Qualquer cadeia de caracteres passado com a URI original, deve ser ree
 Significa que tudo que casar com aquele padrão, será reescrito para index.php?uri=$i, onde a cadeia de strings será lançada naquela variável uri. Sendo assim para http://www.omeudominio.com/public/contatos/1/editar teremos http://www.omeudominio.com/public/index.php?uri=contatos/1/editar
 
 o L – Se a regra casar com a cadeia de caracteres, não processar mais qualquer RewriteRules abaixo desta.
+
+.htaccess na raiz do site
+
+O ficheiro .htaccess na raiz tem a seguinte estrutura:
+
+```
+	Options -Indexes
+```
+
+Isso vai desabilitar a indexação de diretórios do site inteiro e vai impedir acesso indevido ao diretório antes acima de public.
+
