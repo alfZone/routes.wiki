@@ -4,8 +4,10 @@ Este ficheiro é responsável por ativar o sistema de rotas. Este código tem co
 
 
 `error_reporting(E_ALL);
-ini_set('display_errors', true);`
-`require __DIR__ . '/autoload.php';`
+
+ini_set('display_errors', true);
+
+require __DIR__ . '/autoload.php';`
 `@session_start();`
 `try {`
 	`include __DIR__ . '/routes/routes.php';`
