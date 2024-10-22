@@ -11,16 +11,18 @@ O presente sistema dispõem de um conjunto de ficheiros e pastas de devem ser co
 Depois de copiados todos os ficheiros e pastas para a raiz do site, começamos por editar o ficheiro config.php para que sejam efetuadas as definições iniciais.
 
 
-`define("_URL", 'https://mydomais.org/');`
+```
+define("_URL", 'https://mydomais.org/');
 
-`define("_SERVER", 'localhost');`
-`define("_BDUSER", 'USERNAME');`
-`define("_BDPASS", 'PASSWORD');`
-`define("_BD", 'DBNAME');`
+define("_SERVER", 'localhost');
+define("_BDUSER", 'USERNAME');
+define("_BDPASS", 'PASSWORD');
+define("_BD", 'DBNAME');
 
-`define("_CAMINHO_TEMPLATE", '../templates/base/');`
-`define("_CAMINHO_ADM", '../admin/');`
-`define("_CAMINHO_ERROS", "../templates/Errors/");`
+define("_CAMINHO_TEMPLATE", '../templates/base/');
+define("_CAMINHO_ADM", '../admin/');
+define("_CAMINHO_ERROS", "../templates/Errors/");
+´´´
 
 Indicar a URL do site (_URL), as configurações da Base de Dados e os caminhos para os ficheiros (começam sempre por ../ porque vão se considerados a partir da pasta public)
 
