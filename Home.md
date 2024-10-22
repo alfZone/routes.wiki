@@ -11,7 +11,7 @@ O presente sistema dispõem de um conjunto de ficheiros e pastas de devem ser co
 Depois de copiados todos os ficheiros e pastas para a raiz do site, começamos por editar o ficheiro config.php para que sejam efetuadas as definições iniciais.
 
 
-```
+```php
 define("_URL", 'https://mydomais.org/');
 
 define("_SERVER", 'localhost');
