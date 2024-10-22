@@ -22,7 +22,7 @@ define("_BD", 'DBNAME');
 define("_CAMINHO_TEMPLATE", '../templates/base/');
 define("_CAMINHO_ADM", '../admin/');
 define("_CAMINHO_ERROS", "../templates/Errors/");
-´´´
+```
 
 Indicar a URL do site (_URL), as configurações da Base de Dados e os caminhos para os ficheiros (começam sempre por ../ porque vão se considerados a partir da pasta public)
 
@@ -32,14 +32,14 @@ Vamos escrever rotas que não tem correspondência à estrutura do sistema de fi
 
 O ficheiro .htaccess pode precisar de configurações suplementares sempre o site não estive na raiz do domínio. Nesse caso tem de ser alterada a RewiteBase. Por exemplo se existir uma pasta siteA dentro do domínio então essa pasta em de ser acrescentada.
 
-´´´
+```
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /siteA/public/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([A-Za-z0-9\\\/\-\_\+]+)$ index.php?uri=$1 [QSA,L]
-´´´
+```
 
 
 # Sistema de Ficheiros
