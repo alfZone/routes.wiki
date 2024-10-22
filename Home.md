@@ -6,7 +6,7 @@ As rotas simples facilitam a escrita de URL e permitem criar caminhos virtuais q
 
 O presente sistema dispõem de um conjunto de ficheiros e pastas de devem ser colocadas na raiz do site.
 
-# Configuração
+# Configuração Inicial
 
 Depois de copiados todos os ficheiros e pastas para a raiz do site, começamos por editar o ficheiro config.php para que sejam efetuadas as definições iniciais.
 
