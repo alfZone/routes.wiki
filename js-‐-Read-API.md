@@ -1,7 +1,7 @@
-#Read API
+# Read API
 For get data from an API we use the next code
 
-´´´js
+´´´
 
 const readAPI = async () => {
       let strHtml = ``
