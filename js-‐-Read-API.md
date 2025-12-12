@@ -24,4 +24,46 @@ Explanation:
 - `dataArray` is an array created from the parsed json
 - `dataRecord` is an element of the array containing several fields
 
+# Send Data
+
+## UPDATE
+
+```js
+// Dados que serão enviados
+const dadosAtualizacao = {
+    id: 123,
+    nome: "Novo Nome",
+    email: "novo@email.com",
+    idade: 30
+};
+
+// Configuração do fetch para PUT
+const atualizarDados = async () => {
+    try {
+        const response = await fetch('https://api.exemplo.com/usuarios/123', {
+            method: 'PUT', // Método HTTP
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer seu-token-aqui' // Se necessário
+            },
+            body: JSON.stringify(dadosAtualizacao) // Converte objeto para JSON
+        });
+        
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        
+        const dadosResposta = await response.json();
+        console.log('Dados atualizados:', dadosResposta);
+        
+    } catch (erro) {
+        console.error('Erro ao atualizar:', erro);
+    }
+};
+
+// Executar
+atualizarDados();
+```
+
+
 
