@@ -1,7 +1,7 @@
 # Read API
 For get data from an API we use the next code
 
-´´´
+```js
 
 const readAPI = async () => {
       let strHtml = ``
@@ -16,4 +16,4 @@ const readAPI = async () => {
       document.getElementById("nomeProfessor").innerHTML = strHtml;
       }
       atualizarCarros();
-´´´
+```
