@@ -28,41 +28,41 @@ Explanation:
 
 ## UPDATE
 
+The following script show how to send data for updating using JSON and the PUT method:
+
 ```js
-// Dados que serão enviados
-const dadosAtualizacao = {
-    id: 123,
-    nome: "Novo Nome",
-    email: "novo@email.com",
-    idade: 30
-};
+// exemple of fetch using PUT
+      const updateData = async () => {
+        try {
+          // The data to send
+          const dataSend= {
+            Processo: document.getElementById("processo").value,
+            Nome: document.getElementById("nome").value,
+            Email: document.getElementById("email").value,
+            Telefone: document.getElementById("telefone").value,
+          };
 
-// Configuração do fetch para PUT
-const atualizarDados = async () => {
-    try {
-        const response = await fetch('https://api.exemplo.com/usuarios/123', {
-            method: 'PUT', // Método HTTP
+          //console.log(JSON.stringify(dataSend));
+
+          const response = await fetch("endPoint_API_to_update", {
+            method: "PUT", // Método HTTP
             headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer seu-token-aqui' // Se necessário
+              "Content-Type": "application/json",
+              Authorization: "Bearer your-token", // if necessary
             },
-            body: JSON.stringify(dadosAtualizacao) // Converte objeto para JSON
-        });
-        
-        if (!response.ok) {
-            throw new Error(`Erro HTTP: ${response.status}`);
-        }
-        
-        const dadosResposta = await response.json();
-        console.log('Dados atualizados:', dadosResposta);
-        
-    } catch (erro) {
-        console.error('Erro ao atualizar:', erro);
-    }
-};
+            body: JSON.stringify(dataSend), // Convert data to JSON
+          });
 
-// Executar
-atualizarDados();
+          if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+          }
+
+          const dadosResposta = await response.json();
+          console.log("Data updated:", dadosResposta);
+        } catch (erro) {
+          console.error("Error updating data:", erro);
+        }
+      };
 ```
 
 
