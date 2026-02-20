@@ -66,7 +66,7 @@ The following script show how to send data for updating using JSON and the PUT m
 ```
 
 
-##POST
+## POST
 
 ```
 // exemple of fetch using PUT
