@@ -70,19 +70,10 @@ The following script show how to send data for updating using JSON and the PUT m
 
 ```
 // exemple of fetch using PUT
-      const sendData = async (gmail) => {
+      const sendData = async () => {
         try {
-          // The data to send
-          const dataSend = {
-            Nome: document.getElementById("nome").value,
-            Email: document.getElementById("email").value,
-            Passw: document.getElementById("password").value,
-            Gmail: gmail,
-          };
 
-          console.log(JSON.stringify(dataSend));
-
-          str = "Nome=" + document.getElementById("nome").value + "&Email=" + document.getElementById("email").value + "&Passw=" + document.getElementById("password").value + "&Gmail=" + gmail;
+          str = "Field1=" + document.getElementById("Field1").value + "&Field2=" + document.getElementById("Field2").value + "&Field3=" + document.getElementById("Field1").value;
 
           console.log(str);
 
@@ -92,7 +83,6 @@ The following script show how to send data for updating using JSON and the PUT m
               "Content-Type": "application/x-www-form-urlencoded",
               Authorization: "Bearer your-token", // if necessary
             },
-            //body: JSON.stringify(dataSend), // Convert data to JSON
             body: str,
           });
 
