@@ -66,4 +66,44 @@ The following script show how to send data for updating using JSON and the PUT m
 ```
 
 
+##POST
 
+```
+// exemple of fetch using PUT
+      const sendData = async (gmail) => {
+        try {
+          // The data to send
+          const dataSend = {
+            Nome: document.getElementById("nome").value,
+            Email: document.getElementById("email").value,
+            Passw: document.getElementById("password").value,
+            Gmail: gmail,
+          };
+
+          console.log(JSON.stringify(dataSend));
+
+          str = "Nome=" + document.getElementById("nome").value + "&Email=" + document.getElementById("email").value + "&Passw=" + document.getElementById("password").value + "&Gmail=" + gmail;
+
+          console.log(str);
+
+          const response = await fetch("/alf/caderneta/public/api/utilizadores", {
+            method: "POST", // Método HTTP
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+              Authorization: "Bearer your-token", // if necessary
+            },
+            //body: JSON.stringify(dataSend), // Convert data to JSON
+            body: str,
+          });
+
+          if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+          }
+
+          const dadosResposta = await response.json();
+          console.log("Data updated:", dadosResposta);
+        } catch (erro) {
+          console.error("Error updating data:", erro);
+        }
+      };
+```
