@@ -62,9 +62,9 @@ Vamos criar seis classes:
 
 ## Pasta app
 
-Nesta pasta estão implementados os controladores que vão ser usados nas cotas. Um controlador é código de negócio que interliga as rotas aos dados.
+Nesta pasta estão implementados os controladores que vão ser usados nas rotas. Um controlador é código de negócio que interliga as rotas aos dados.
 
-Exmplos de controllers:
+Exemplos de controllers:
 
 * Controller – Um controller para prover algumas actions
 
