@@ -83,7 +83,7 @@ Dentro dessa página só vão existir 2 ficheiro:
 
 Nesta pasta vamos ter um ou vários ficheiros com as rotas disponíveis no site
 
-* route.php – O arquivo onde declaramos as routas
+* route.php – O arquivo onde declaramos as rotas
 
 
 ## Na raiz do site
