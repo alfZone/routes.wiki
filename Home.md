@@ -76,7 +76,7 @@ Esta pasta vai ser o caminho virtual para as nossas URL. A URL vão ser iniciada
 Dentro dessa página só vão existir 2 ficheiro:
 
 * index.php – A entrada das solicitações
-* .htaccess – Arquivo no diretório public onde criaremo algumas regras
+* .htaccess – Arquivo no diretório public onde criaremos algumas regras
 
 
 ## Pasta routes
