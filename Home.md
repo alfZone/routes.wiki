@@ -48,7 +48,7 @@ As principais pastas a serem consideradas serão apresentadas nos tópicos segui
 
 ## Pasta src
 
-Na pasta src (source) existe 7 ficheiros e uma pasta. Estão implementadas 5 classes:
+Na pasta src (source) existem 7 ficheiros e uma pasta. Estão implementadas 5 classes:
 
 Vamos criar cinco classes:
 * Router – A classe roteadora
