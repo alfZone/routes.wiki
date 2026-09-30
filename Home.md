@@ -48,13 +48,16 @@ As principais pastas a serem consideradas serão apresentadas nos tópicos segui
 
 ## Pasta src
 
-Na pasta src (source) existem 7 ficheiros e uma pasta. Estão implementadas 5 classes:
+Na pasta src (source) existem 7 ficheiros e uma pasta. Estão implementadas 6 classes:
 
-Vamos criar cinco classes:
+Vamos criar seis classes:
 * Router – A classe roteadora
 * RouteCollection – A classe que mantém a coleção de rotas
 * Dispacher – O despachante
 * Request – Um classe para manipular a requisição
+* Connection - Estabelece a relação com a base de dados 
+* Response - Padroniza as resposta json
+
 
 
 ## Pasta app
